@@ -1,0 +1,24 @@
+/* Personal Diary Custom CSS */
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #333333;
+}
+
+.diary-card {
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.diary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.bg-purple {
+    background-color: #6f42c1 !important;
+}
+
+.diary-body {
+    border-left: 4px solid #0d6efd;
+    background-color: #f8f9fa;
+    min-height: 180px;
+}
