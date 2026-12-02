@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from flask import (
     Flask, render_template, request, redirect, url_for, flash, session, g, jsonify
@@ -25,10 +25,7 @@ def create_app(test_config=None):
 
     def get_db():
         if 'db' not in g:
-            g.db = sqlite3.connect(
-                app.config['DATABASE'],
-                detect_types=sqlite3.PARSE_DECLTYPES
-            )
+            g.db = sqlite3.connect(app.config['DATABASE'])
             g.db.row_factory = sqlite3.Row
             g.db.execute("PRAGMA foreign_keys = ON;")
         return g.db
@@ -94,7 +91,7 @@ def create_app(test_config=None):
         """Health check endpoint for Docker & Monitoring."""
         return jsonify({
             'status': 'healthy',
-            'timestamp': datetime.utcnow().isoformat(),
+            'timestamp': datetime.now(timezone.utc).isoformat(),
             'service': 'Personal Diary Management System'
         }), 200
 
